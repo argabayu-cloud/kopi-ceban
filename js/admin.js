@@ -356,19 +356,25 @@ function setupEvents() {
       const proofPaths = [...new Set(todayOrders
         .map(order => getPaymentProofStoragePath(order.payment_proof))
         .filter(Boolean))];
-      if (proofPaths.length) {
-        const { error: storageError } = await supabaseClient.storage
-          .from("payment-proofs")
-          .remove(proofPaths);
-        if (storageError) throw storageError;
-      }
-
       const { error: deleteError } = await supabaseClient
         .from("orders")
         .delete()
         .gte("created_at", startISO)
         .lte("created_at", endISO);
       if (deleteError) throw deleteError;
+
+      if (proofPaths.length) {
+        try {
+          const { error: storageError } = await supabaseClient.storage
+            .from("payment-proofs")
+            .remove(proofPaths);
+          if (storageError) throw storageError;
+        } catch (storageError) {
+          console.warn("Pesanan hari ini sudah dihapus, tetapi sebagian bukti pembayaran gagal dibersihkan.", storageError);
+          showToast("Pesanan terhapus; beberapa file bukti QRIS belum terhapus.");
+        }
+      }
+
       await loadOrders();
     } catch (error) {
       console.error("Gagal menghapus data pesanan.", error);
