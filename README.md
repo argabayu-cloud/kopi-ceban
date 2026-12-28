@@ -2,8 +2,6 @@
 
 Aplikasi web **Self-Service Ordering**, **QR Table Digital Menu**, dan **Point-of-Sale (POS)** berbasis web untuk memodernisasi alur pemesanan dan operasional kasir kedai kopi.
 
-🔗 **Live Demo:** [pos-kopi-ceban.netlify.app](https://pos-kopi-ceban.netlify.app)
-
 ---
 
 ## ✨ Fitur Utama
@@ -19,7 +17,6 @@ Aplikasi web **Self-Service Ordering**, **QR Table Digital Menu**, dan **Point-o
 
 - **Frontend:** JavaScript / React, Tailwind CSS, Zustand (State Management)
 - **Backend & Database:** Supabase (PostgreSQL & Real-time Subscriptions)
-- **Deployment:** Netlify
 
 ---
 
@@ -27,8 +24,8 @@ Aplikasi web **Self-Service Ordering**, **QR Table Digital Menu**, dan **Point-o
 
 1. **Clone repositori ini:**
    ```bash
-   git clone [https://github.com/argabayu-cloud/pos-kopi-ceban.git](https://github.com/argabayu-cloud/pos-kopi-ceban.git)
-   cd pos-kopi-ceban
+   git clone [https://github.com/argabayu-cloud/kopi-ceban.git](https://github.com/argabayu-cloud/kopi-ceban.git)
+   cd kopi-ceban
    ```
 
 2. **Install dependencies:**
